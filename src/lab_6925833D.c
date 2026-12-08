@@ -7,7 +7,24 @@
 int compare_files(  FILE *file_1, FILE *file_2, 
                     char *line_1, char *line_2, int *line_number )
 {
-    // TODO: write your code here
+     int ok1, ok2;
+    ok1 = fgets(line_1, MAX_LINE_LEN, file_1) != NULL;
+    ok2 = fgets(line_2, MAX_LINE_LEN, file_2) != NULL;
+
+    if (!ok1 && !ok2)
+    {
+        return 0;
+    }
+    if (ok1 != ok2)
+    {
+        return 1;
+    }
+    if (strcmp(line_1, line_2) != 0)
+    {
+        return 1;
+    }
+    (*line_number)++;
+    return 0;
 }
 
 // DO NOT change the code below
